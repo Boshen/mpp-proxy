@@ -84,7 +84,7 @@ async function main() {
   console.log("- JWT cookie bypassed a second payment");
 }
 
-main().catch((error) => {
+main().catch((error: unknown) => {
   console.error("\nTest failed:");
   console.error(error);
   process.exit(1);

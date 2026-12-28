@@ -81,7 +81,9 @@ test("payment verification and replay protection across isolates and restarts", 
       return;
     }
     const chunks = [];
-    for await (const chunk of req) chunks.push(chunk);
+    for await (const chunk of req) {
+      chunks.push(chunk);
+    }
     const body = JSON.parse(Buffer.concat(chunks).toString());
     const respond = (call: {
       id: number;
