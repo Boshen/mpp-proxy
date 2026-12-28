@@ -55,33 +55,30 @@
     "viem": "^2.57.16"
   },
   "devDependencies": {
+    "@cloudflare/oxlint-config": "0.4.0",
     "@cloudflare/workers-types": "^5.20261103.1",
     "@types/node": "^26.6.6",
-    "@typescript-eslint/eslint-plugin": "8.72.1",
-    "@typescript-eslint/parser": "8.72.1",
     "esbuild": "^0.28.2",
-    "eslint": "10.14.0",
-    "eslint-config-prettier": "10.1.8",
     "miniflare": "5.20261103.0-beta",
-    "prettier": "3.9.10",
     "tsx": "4.23.15",
     "typescript": "~6.0.0",
+    "vite-plus": "1.12.0",
     "wrangler": "4.157.0"
   },
   "scripts": {
     "cf-typegen": "wrangler types --env-interface CloudflareBindings",
     "deploy": "wrangler deploy --minify",
     "dev": "wrangler dev",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lint": "npm run typecheck && npm run format:check && eslint .",
-    "lint:fix": "prettier --write . && eslint . --fix",
+    "format": "vp fmt",
+    "format:check": "vp fmt --check",
+    "lint": "npm run typecheck && npm run format:check && vp lint",
+    "lint:fix": "vp fmt && vp lint --fix",
     "test": "tsx --test src/auth.test.ts",
     "test:client": "tsx test-client.ts",
     "typecheck": "tsc --noEmit"
   },
   "type": "module",
   "overrides": {
-    "minimatch": "^11.0.4"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
   }
 }
