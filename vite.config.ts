@@ -54,6 +54,11 @@ export default defineConfig({
       {
         files: ["**/*.test.ts"],
         rules: {
+          // Carried over from the previous ESLint config. The preset turns these
+          // off in tests.
+          "typescript/no-explicit-any": "error",
+          "typescript/no-non-null-assertion": "error",
+
           // The node:test runner waits for the promise that `test()` returns.
           "typescript/no-floating-promises": [
             "error",
